@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rule-Based Brief Task Board — локальная Kanban-доска, которая собирает стартовый план задач из текстового брифа."
+    />
+    <title>Rule-Based Brief Task Board</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" defer src="/assets/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+    <div class="app-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Локальный демо-проект</p>
+          <h1>Rule-Based Brief Task Board</h1>
+          <p class="page-subtitle">
+            Собирает стартовую Kanban-доску из текстового брифа, хранит состояние локально и фиксирует
+            историю смены статусов.
+          </p>
+        </div>
+        <div class="status-card" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="connectionStatus">Готово к работе</span>
+        </div>
+      </header>
+
+      <div id="alert" class="alert hidden" role="alert"></div>
+      <div id="announcement" class="sr-only" aria-live="polite"></div>
+
+      <div class="layout-grid">
+        <aside class="panel sidebar-panel" aria-label="Управление досками">
+          <section>
+            <h2>Новый бриф</h2>
+            <label class="field-label" for="promptInput">Опишите задачу</label>
+            <textarea
+              id="promptInput"
+              rows="8"
+              maxlength="1500"
+              placeholder="Например: Нужно запустить лендинг с формой заявки, аналитикой, CI/CD и деплоем на Vercel"
+            ></textarea>
+            <div class="form-actions">
+              <button id="generateButton" class="primary-button" type="button">Создать доску</button>
+            </div>
+            <p class="hint">Минимум 10 символов. Для отправки можно нажать Ctrl/⌘ + Enter.</p>
+          </section>
+
+          <section class="saved-boards-section" aria-labelledby="savedBoardsHeading">
+            <div class="section-heading">
+              <h2 id="savedBoardsHeading">Сохранённые доски</h2>
+              <span id="boardCount" class="badge">0</span>
+            </div>
+            <div id="boardsList" class="boards-list" aria-live="polite"></div>
+          </section>
+        </aside>
+
+        <main id="mainContent" class="panel board-panel" aria-label="Доска задач">
+          <div id="boardEmptyState" class="empty-state">
+            <h2>Доска пока не выбрана</h2>
+            <p>Создайте новую доску или выберите сохранённую слева.</p>
+          </div>
+
+          <section id="boardContent" class="board-content hidden">
+            <div class="board-header">
+              <div>
+                <h2 id="boardTitle"></h2>
+                <p id="boardPrompt" class="board-prompt"></p>
+              </div>
+              <div class="board-meta">
+                <span id="boardUpdatedAt" class="meta-pill"></span>
+                <span id="boardTaskCount" class="meta-pill"></span>
+              </div>
+            </div>
+
+            <div id="boardSummary" class="summary-grid"></div>
+
+            <div class="board-toolbar">
+              <label class="toolbar-field">
+                <span>Поиск задач</span>
+                <input id="taskFilterInput" type="search" placeholder="Например: аналитика, авторизация, QA" />
+              </label>
+              <label class="toolbar-field toolbar-select">
+                <span>Приоритет</span>
+                <select id="priorityFilterSelect">
+                  <option value="all">Все</option>
+                  <option value="high">Высокий</option>
+                  <option value="medium">Средний</option>
+                  <option value="low">Низкий</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="keyboard-hint">Подсказка: Alt + ← / → перемещает выбранную задачу между колонками.</p>
+            <div class="board-layout">
+              <div id="kanbanBoard" class="kanban-board" aria-live="polite"></div>
+              <aside class="activity-panel" aria-labelledby="activityHeading">
+                <div class="section-heading compact">
+                  <h3 id="activityHeading">История изменений</h3>
+                  <span id="activityCount" class="badge">0</span>
+                </div>
+                <div id="activityList" class="activity-list"></div>
+              </aside>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
